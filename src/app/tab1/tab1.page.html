@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Menú de peso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="estados-container">
+    <p class="subtitulo">Tu estado según el último peso registrado</p>
+
+    <div class="estados-grid">
+      <ion-card [class.activo]="currentStatus === 'bajo_peso'" class="estado-card bajo-peso">
+        <ion-card-content>
+          <ion-icon name="nutrition-outline" class="icono-estado"></ion-icon>
+          <h3>Bajo peso</h3>
+          <p>IMC &lt; 18.5</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class.activo]="currentStatus === 'ideal'" class="estado-card ideal">
+        <ion-card-content>
+          <ion-icon name="happy-outline" class="icono-estado"></ion-icon>
+          <h3>Peso ideal</h3>
+          <p>18.5 – 24.9</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class.activo]="currentStatus === 'sobrepeso'" class="estado-card sobrepeso">
+        <ion-card-content>
+          <ion-icon name="body-outline" class="icono-estado"></ion-icon>
+          <h3>Sobrepeso</h3>
+          <p>25 – 29.9</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class.activo]="currentStatus === 'obeso'" class="estado-card obeso">
+        <ion-card-content>
+          <ion-icon name="warning-outline" class="icono-estado"></ion-icon>
+          <h3>Obeso</h3>
+          <p>IMC ≥ 30</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <p *ngIf="currentStatus; else sinDatos" class="resultado-texto">
+      Estado actual: <strong>{{ statusText }}</strong>
+      <span *ngIf="currentImc"> (IMC: {{ currentImc }})</span>
+    </p>
+    <ng-template #sinDatos>
+      <p class="resultado-texto sin-datos">Actualiza tu peso en la pestaña «Actualizar estado» para ver tu estado.</p>
+    </ng-template>
+
+    <div class="peso-inicial-box" *ngIf="initialWeight != null">
+      <h3>Peso inicial (tu base)</h3>
+      <p class="peso-inicial-valor">{{ initialWeight }} kg</p>
+      <p class="peso-inicial-fecha" *ngIf="initialWeightEntry">Desde {{ formatDate(initialWeightEntry.date) }}</p>
+      <p class="peso-inicial-leyenda">Las siguientes actualizaciones se comparan con este peso.</p>
+    </div>
+
+    <div class="historial" *ngIf="history.length > 0">
+      <h3>Historial de cambios</h3>
+      <ion-list lines="none" class="historial-list">
+        <ion-item *ngFor="let entry of history" class="historial-item">
+          <ion-icon *ngIf="isInitialWeight(entry)" name="flag-outline" color="primary" slot="start"></ion-icon>
+          <ion-icon *ngIf="!isInitialWeight(entry)"
+            [name]="comparison(entry) === 'gained' ? 'arrow-up-circle' : (comparison(entry) === 'lost' ? 'arrow-down-circle' : 'remove-circle-outline')"
+            [color]="comparison(entry) === 'gained' ? 'danger' : (comparison(entry) === 'lost' ? 'success' : 'medium')"
+            slot="start">
+          </ion-icon>
+          <ion-label>
+            <strong>{{ entry.weight }} kg</strong>
+            <span *ngIf="entry.imc != null"> — IMC {{ entry.imc }}</span>
+            <p class="historial-meta">{{ formatDate(entry.date) }} · {{ comparisonLabel(entry) }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

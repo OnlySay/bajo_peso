@@ -1,0 +1,16 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Primeras configuraciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="setup-intro">
+    <h2>Bienvenido</h2>
+    <p>Completa tus datos para comenzar con el control de peso. Podrás modificarlos después en Configuración.</p>
+  </div>
+  <app-config-usuario-form
+    primaryButtonText="Listo"
+    (submit)="onSave($event)">
+  </app-config-usuario-form>
+</ion-content>

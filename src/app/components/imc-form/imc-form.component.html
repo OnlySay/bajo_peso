@@ -1,0 +1,43 @@
+<ion-list lines="full" class="imc-form" [formGroup]="form">
+  <ion-item>
+    <ion-label position="stacked">Peso (kg)</ion-label>
+    <ion-input
+      type="number"
+      formControlName="peso"
+      placeholder="Ej: 70"
+      [color]="form.get('peso')?.invalid && form.get('peso')?.touched ? 'danger' : 'primary'"
+      clearOnEdit="false">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('peso')?.invalid && form.get('peso')?.touched">
+      <span *ngIf="form.get('peso')?.errors?.['required']">Campo requerido.</span>
+      <span *ngIf="form.get('peso')?.errors?.['min']">Mínimo 20 kg.</span>
+      <span *ngIf="form.get('peso')?.errors?.['max']">Máximo 300 kg.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Altura (m)</ion-label>
+    <ion-input
+      type="number"
+      formControlName="altura"
+      placeholder="Ej: 1.75"
+      step="0.01"
+      min="0.5"
+      max="2.5"
+      [color]="form.get('altura')?.invalid && form.get('altura')?.touched ? 'danger' : 'primary'"
+      clearOnEdit="false">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('altura')?.invalid && form.get('altura')?.touched">
+      <span *ngIf="form.get('altura')?.errors?.['required']">Campo requerido.</span>
+      <span *ngIf="form.get('altura')?.errors?.['min']">Mínimo 0.5 m.</span>
+      <span *ngIf="form.get('altura')?.errors?.['max']">Máximo 2.5 m.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-button expand="block" (click)="calculate()" [disabled]="form.invalid">
+    Calcular IMC
+  </ion-button>
+  <ion-button expand="block" fill="outline" color="medium" (click)="clear()">
+    Clear
+  </ion-button>
+</ion-list>

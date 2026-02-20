@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Actualizar estado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Actualizar estado</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <p class="instrucciones">Registra tu peso y altura actual. Se guardará en el historial y actualizará tu estado en el menú de peso.</p>
+
+  <ion-list lines="full" [formGroup]="form" class="form-list">
+    <ion-item>
+      <ion-label position="stacked">Peso (kg)</ion-label>
+      <ion-input
+        type="number"
+        formControlName="peso"
+        placeholder="Ej: 70"
+        [color]="form.get('peso')?.invalid && form.get('peso')?.touched ? 'danger' : 'primary'">
+      </ion-input>
+      <ion-note slot="error" *ngIf="form.get('peso')?.invalid && form.get('peso')?.touched">
+        Entre 20 y 300 kg.
+      </ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Altura (m)</ion-label>
+      <ion-input
+        type="number"
+        formControlName="altura"
+        placeholder="Ej: 1.75"
+        step="0.01"
+        [color]="form.get('altura')?.invalid && form.get('altura')?.touched ? 'danger' : 'primary'">
+      </ion-input>
+      <ion-note slot="error" *ngIf="form.get('altura')?.invalid && form.get('altura')?.touched">
+        Entre 0.5 y 2.5 m.
+      </ion-note>
+    </ion-item>
+    <ion-button expand="block" (click)="updateState()" [disabled]="form.invalid">
+      Actualizar estado
+    </ion-button>
+  </ion-list>
+</ion-content>

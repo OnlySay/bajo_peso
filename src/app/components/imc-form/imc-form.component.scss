@@ -1,0 +1,14 @@
+.imc-form {
+  padding: 0 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+
+  ion-button {
+    margin-top: 0.5rem;
+  }
+
+  ion-note[slot="error"] {
+    color: var(--ion-color-danger);
+    font-size: 0.75rem;
+  }
+}

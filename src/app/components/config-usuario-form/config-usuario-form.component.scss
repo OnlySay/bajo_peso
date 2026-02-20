@@ -1,0 +1,14 @@
+.config-usuario-form {
+  padding: 0 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+
+  ion-button {
+    margin-top: 1rem;
+  }
+
+  ion-note[slot="error"] {
+    color: var(--ion-color-danger);
+    font-size: 0.75rem;
+  }
+}

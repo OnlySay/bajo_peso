@@ -1,0 +1,141 @@
+.estados-container {
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--ion-color-medium);
+  margin-bottom: 1.5rem;
+}
+
+.estados-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.estado-card {
+  margin: 0;
+  cursor: default;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &.activo {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  ion-card-content {
+    text-align: center;
+    padding: 1rem 0.75rem;
+
+    .icono-estado {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+  }
+
+  &.bajo-peso .icono-estado { color: var(--ion-color-primary); }
+  &.ideal .icono-estado { color: var(--ion-color-success); }
+  &.sobrepeso .icono-estado { color: var(--ion-color-warning); }
+  &.obeso .icono-estado { color: var(--ion-color-danger); }
+
+  &.activo.bajo-peso { --background: rgba(var(--ion-color-primary-rgb), 0.15); }
+  &.activo.ideal { --background: rgba(var(--ion-color-success-rgb), 0.15); }
+  &.activo.sobrepeso { --background: rgba(var(--ion-color-warning-rgb), 0.15); }
+  &.activo.obeso { --background: rgba(var(--ion-color-danger-rgb), 0.15); }
+}
+
+.resultado-texto {
+  text-align: center;
+  margin: 0;
+
+  &.sin-datos {
+    color: var(--ion-color-medium);
+  }
+}
+
+.peso-inicial-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+  text-align: center;
+
+  h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.95rem;
+    color: var(--ion-color-medium);
+  }
+
+  .peso-inicial-valor {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+  }
+
+  .peso-inicial-fecha {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+  }
+
+  .peso-inicial-leyenda {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.historial {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ion-color-light-shade);
+
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+  }
+
+  .historial-ref {
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+    margin: 0 0 0.75rem 0;
+  }
+
+  .historial-list {
+    background: transparent;
+  }
+
+  .historial-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+
+    ion-icon {
+      margin-right: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    ion-label p,
+    ion-label .historial-meta {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.8rem;
+      color: var(--ion-color-medium);
+    }
+  }
+}

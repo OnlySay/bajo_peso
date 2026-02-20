@@ -1,0 +1,16 @@
+.instrucciones {
+  padding: 1rem;
+  text-align: center;
+  color: var(--ion-color-medium);
+  margin: 0 0 0.5rem 0;
+}
+
+.form-list {
+  padding: 0 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+
+  ion-button {
+    margin-top: 1rem;
+  }
+}

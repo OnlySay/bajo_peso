@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Usuario</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <p class="instrucciones">Datos de tu perfil. Para modificarlos debes eliminar todos los datos y volver a configurar.</p>
+  <app-config-usuario-form
+    [initialProfile]="currentProfile"
+    [readOnly]="true">
+  </app-config-usuario-form>
+
+  <div class="delete-section">
+    <ion-button expand="block" fill="outline" color="danger" (click)="openDeleteModal()">
+      Eliminar todos los datos
+    </ion-button>
+  </div>
+
+  <ion-modal [isOpen]="isDeleteModalOpen" (didDismiss)="closeDeleteModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Eliminar todos los datos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeDeleteModal()">Cancel</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>Esto eliminará tu perfil y tendrás que volver a configurar tus datos nuevamente.</p>
+        <p><strong>Escribe <code>confirm</code> para continuar.</strong></p>
+        <ion-input
+          label="Confirmation"
+          labelPlacement="stacked"
+          [value]="confirmText"
+          (ionInput)="confirmText = $event.detail?.value ?? ''"
+          placeholder="Type: confirm"
+          clearOnEdit="false">
+        </ion-input>
+        <ion-button
+          expand="block"
+          color="danger"
+          class="ion-margin-top"
+          [disabled]="!canConfirmDelete"
+          (click)="confirmDelete()">
+          Borrar todos los datos
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

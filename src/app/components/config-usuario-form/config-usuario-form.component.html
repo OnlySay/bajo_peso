@@ -1,0 +1,111 @@
+<ion-list lines="full" class="config-usuario-form" [formGroup]="form">
+  <ion-item>
+    <ion-label position="stacked">Nombre</ion-label>
+    <ion-input
+      formControlName="nombre"
+      placeholder="Tu nombre"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('nombre')?.invalid && form.get('nombre')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+      <span *ngIf="form.get('nombre')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('nombre')?.errors?.['minlength']">Mínimo 2 caracteres.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Apellido</ion-label>
+    <ion-input
+      formControlName="apellido"
+      placeholder="Tu apellido"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('apellido')?.invalid && form.get('apellido')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('apellido')?.invalid && form.get('apellido')?.touched">
+      <span *ngIf="form.get('apellido')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('apellido')?.errors?.['minlength']">Mínimo 2 caracteres.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Edad</ion-label>
+    <ion-input
+      type="number"
+      formControlName="edad"
+      placeholder="Ej: 30"
+      min="1"
+      max="120"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('edad')?.invalid && form.get('edad')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('edad')?.invalid && form.get('edad')?.touched">
+      <span *ngIf="form.get('edad')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('edad')?.errors?.['min'] || form.get('edad')?.errors?.['max']">Entre 1 y 120.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Peso (kg)</ion-label>
+    <ion-input
+      type="number"
+      formControlName="peso"
+      placeholder="Ej: 70"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('peso')?.invalid && form.get('peso')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('peso')?.invalid && form.get('peso')?.touched">
+      <span *ngIf="form.get('peso')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('peso')?.errors?.['min'] || form.get('peso')?.errors?.['max']">Entre 20 y 300 kg.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Altura (m)</ion-label>
+    <ion-input
+      type="number"
+      formControlName="altura"
+      placeholder="Ej: 1.75"
+      step="0.01"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('altura')?.invalid && form.get('altura')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('altura')?.invalid && form.get('altura')?.touched">
+      <span *ngIf="form.get('altura')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('altura')?.errors?.['min'] || form.get('altura')?.errors?.['max']">Entre 0.5 y 2.5 m.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Correo electrónico</ion-label>
+    <ion-input
+      type="email"
+      formControlName="correo"
+      placeholder="correo@ejemplo.com"
+      [disabled]="readOnly"
+      [readonly]="readOnly"
+      [color]="form.get('correo')?.invalid && form.get('correo')?.touched ? 'danger' : 'primary'">
+    </ion-input>
+    <ion-note slot="error" *ngIf="form.get('correo')?.invalid && form.get('correo')?.touched">
+      <span *ngIf="form.get('correo')?.errors?.['required']">Requerido.</span>
+      <span *ngIf="form.get('correo')?.errors?.['email']">Correo no válido.</span>
+    </ion-note>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Habilitar modo oscuro</ion-label>
+    <ion-toggle
+      (ionChange)="changeDarkmode($event)"
+      [checked]="darkmode"
+      [color]="darkmode ? 'primary' : 'medium'">
+    </ion-toggle>
+  </ion-item>
+
+  <ion-button *ngIf="!readOnly" expand="block" (click)="save()" [disabled]="form.invalid">
+    {{ primaryButtonText }}
+  </ion-button>
+</ion-list>
