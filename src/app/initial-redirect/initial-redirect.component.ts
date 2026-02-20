@@ -1,18 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 import { UserProfileService } from '../services/user-profile.service';
-import { MemeService } from '../services/meme.service';
+import { PicsumService } from '../services/picsum.service';
+import { PlaceholderService } from '../services/placeholder.service';
 
 @Component({
   selector: 'app-initial-redirect',
   template: `
     <div class="redirect">
-      @if (memeUrl) {
-        <div class="meme-box">
-          <img [src]="memeUrl" [alt]="memeDescription" class="meme-img" />
-          @if (memeDescription) {
-            <p class="meme-caption">{{ memeDescription }}</p>
-          }
+      @if (imageUrl) {
+        <div class="image-box">
+          <img [src]="imageUrl" alt="Cargando" class="placeholder-img" />
+        </div>
+      }
+      @if (post) {
+        <div class="post-box">
+          <p class="post-title">{{ post.title }}</p>
+          <p class="post-body">{{ post.body }}</p>
         </div>
       }
       <ion-spinner name="crescent"></ion-spinner>
@@ -29,24 +34,38 @@ import { MemeService } from '../services/meme.service';
       gap: 1.25rem;
       padding: 1rem;
     }
-    .meme-box {
+    .image-box {
       max-width: 320px;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .meme-img {
+    .placeholder-img {
       width: 100%;
       height: auto;
       display: block;
     }
-    .meme-caption {
+    .post-box {
       margin: 0;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.9rem;
-      color: var(--ion-color-medium);
+      max-width: 320px;
       text-align: center;
-      background: var(--ion-color-light);
+    }
+    .post-title {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ion-text-color);
+      line-height: 1.3;
+    }
+    .post-body {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ion-color-medium);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .loading-text {
       margin: 0;
@@ -58,43 +77,36 @@ import { MemeService } from '../services/meme.service';
 })
 export class InitialRedirectComponent implements OnInit {
 
-  memeUrl: string | null = null;
-  memeDescription = '';
+  imageUrl: string | null = null;
+  post: { title: string; body: string } | null = null;
   loadingText = 'Cargando...';
-
-  private readonly loadingPhrases = [
-    'Cargando...',
-    'Preparando tu plan...',
-    'Calentando motores...',
-    'Un momento, que vamos contigo...',
-    'Casi listo...'
-  ];
 
   constructor(
     private userProfile: UserProfileService,
-    private memeService: MemeService,
+    private picsumService: PicsumService,
+    private placeholderService: PlaceholderService,
     private router: Router
   ) {}
 
   async ngOnInit(): Promise<void> {
     this.pickRandomPhrase();
-    this.memeService.getRandomMeme('rocket').subscribe((meme) => {
-      if (meme?.url) {
-        this.memeUrl = meme.url;
-        this.memeDescription = meme.description || '';
-      }
+    this.imageUrl = this.picsumService.getRandomImageUrl();
+    this.placeholderService.getRandomPost().subscribe((p) => {
+      if (p) this.post = { title: p.title, body: p.body };
     });
 
     await this.userProfile.init();
     const completed = await this.userProfile.getFirstSetupFromStorage();
     const target = completed ? '/tabs' : '/setup';
+    const delayMs = environment.redirectDelayMs ?? 2000;
     setTimeout(() => {
       this.router.navigateByUrl(target, { replaceUrl: true });
-    }, 2000);
+    }, delayMs);
   }
 
   private pickRandomPhrase(): void {
-    const i = Math.floor(Math.random() * this.loadingPhrases.length);
-    this.loadingText = this.loadingPhrases[i];
+    const phrases = environment.loadingPhrases ?? ['Cargando...'];
+    const i = Math.floor(Math.random() * phrases.length);
+    this.loadingText = phrases[i];
   }
 }

@@ -1,7 +1,6 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ImcStateService, WeightStatus, ImcResult } from '../services/imc-state.service';
+import { Component, OnInit } from '@angular/core';
+import { ImcStateService, WeightStatus } from '../services/imc-state.service';
 import { WeightHistoryService, WeightHistoryEntry } from '../services/weight-history.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-tab1',
@@ -9,32 +8,23 @@ import { Subscription } from 'rxjs';
   styleUrls: ['tab1.page.scss'],
   standalone: false,
 })
-export class Tab1Page implements OnInit, OnDestroy {
+export class Tab1Page implements OnInit {
 
   currentStatus: WeightStatus = null;
   currentImc: number | null = null;
   history: WeightHistoryEntry[] = [];
-  private sub: Subscription | null = null;
-  private subHistory: Subscription | null = null;
 
   constructor(
     private imcState: ImcStateService,
     private weightHistory: WeightHistoryService
   ) {}
 
-  
   ngOnInit(): void {
     this.refreshData();
   }
 
   ionViewWillEnter(): void {
     this.refreshData();
-  }
-
-
-  ngOnDestroy(): void {
-    this.sub?.unsubscribe();
-    this.subHistory?.unsubscribe();
   }
 
   refreshData(): void {
